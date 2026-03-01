@@ -1,7 +1,7 @@
 package ru.netology;
 
-import org.testng.annotations.Test;
-import static org.testng.Assert.*;
+import org.junit.Test;
+import static org.junit.Assert.*;
 
 public class CashbackHackServiceTest {
 
@@ -12,7 +12,7 @@ public class CashbackHackServiceTest {
         int amount = 900;
         int expected = 100;
         int actual = service.remain(amount);
-        assertEquals(actual, expected, "Для суммы 900 должен быть остаток 100");
+        assertEquals(expected, actual);  // JUnit4: expected, actual
     }
 
     @Test
@@ -20,7 +20,7 @@ public class CashbackHackServiceTest {
         int amount = 1000;
         int expected = 0;          // корректное поведение
         int actual = service.remain(amount);
-        assertEquals(actual, expected, "Для суммы 1000 остаток должен быть 0");
+        assertEquals("Для суммы 1000 остаток должен быть 0", expected, actual);
     }
 
     @Test
@@ -28,7 +28,7 @@ public class CashbackHackServiceTest {
         int amount = 500;
         int expected = 500;
         int actual = service.remain(amount);
-        assertEquals(actual, expected);
+        assertEquals(expected, actual);
     }
 
     @Test
@@ -36,7 +36,7 @@ public class CashbackHackServiceTest {
         int amount = 1;
         int expected = 999;
         int actual = service.remain(amount);
-        assertEquals(actual, expected);
+        assertEquals(expected, actual);
     }
 
     @Test
@@ -44,7 +44,7 @@ public class CashbackHackServiceTest {
         int amount = 2000;
         int expected = 0;
         int actual = service.remain(amount);
-        assertEquals(actual, expected);
+        assertEquals(expected, actual);
     }
 
     @Test
@@ -52,6 +52,6 @@ public class CashbackHackServiceTest {
         int amount = 1001;
         int expected = 999;
         int actual = service.remain(amount);
-        assertEquals(actual, expected);
+        assertEquals(expected, actual);
     }
 }
